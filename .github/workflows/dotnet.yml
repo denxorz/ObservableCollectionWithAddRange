@@ -36,7 +36,8 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: Denxorz.ObservableCollectionWithAddRange.nupkg
-        path: ObservableCollectionWithAddRange/bin/**/*.nupkg
+        path: ObservableCollectionWithAddRange/bin/Release/*.nupkg
+        if-no-files-found: error
 
   publish:
     needs: build
