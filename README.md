@@ -65,12 +65,22 @@ collection.ClearAndAddRange(newItems);
 
 ## Versions & Release Notes
 
-version 2.1.2: Added .NET 8.0
+version 2.1.4:
+ * Add `net11.0`
 
-version 2.1.1: Added .NET 5.0
+version 2.1.2:
+ * Add `net8.0`
 
-version 2.1: Added .NET Framework 4.5.2 again
+version 2.1.1:
+ * Add `net5.0`
 
-version 2.0: Converted to .NET Standard 2.0
+version 2.1:
+ * Add `net452` again
 
-version 1.0: First version (.NET Framework 4.5.2)
+version 2.0:
+* Converted to `netstandard2.0`
+* Removed `net452`
+
+version 1.0: 
+* First version (.NET Framework 4.5.2)
+* 

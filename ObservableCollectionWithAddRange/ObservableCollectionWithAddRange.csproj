@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFrameworks>net452;netstandard2.0;net5.0;net8.0</TargetFrameworks>
+    <TargetFrameworks>net452;netstandard2.0;net5.0;net8.0;net11.0-windows</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <LangVersion>latest</LangVersion>
@@ -9,9 +9,9 @@
     <Description>ObservableCollectionWithAddRange adds the AddRange and ClearAndAddRange methods to the ObservableCollection</Description>
     <Company>Denxorz</Company>
     <Authors>Dennis Geldhof</Authors>
-    <Version>2.1.3</Version>
+    <Version>2.1.4</Version>
     <PackageProjectUrl>https://github.com/denxorz/ObservableCollectionWithAddRange</PackageProjectUrl>
-    <Copyright>Copyright @ Dennis Geldhof 2024</Copyright>   
+    <Copyright>Copyright @ Dennis Geldhof 2027</Copyright>   
     <RepositoryUrl>https://github.com/denxorz/ObservableCollectionWithAddRange</RepositoryUrl>
     <PackageTags>ObservableCollection INotifyCollectionChanged</PackageTags>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
