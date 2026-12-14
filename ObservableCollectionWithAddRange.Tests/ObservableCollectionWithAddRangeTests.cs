@@ -1,4 +1,5 @@
 ﻿using System.Collections.Specialized;
+using System.ComponentModel;
 using NUnit.Framework;
 
 namespace Denxorz.ObservableCollectionWithAddRange.Tests;
@@ -106,6 +107,93 @@ public class ObservableCollectionWithAddRangeTests
 
         // Assert
         CollectionAssert.AreEqual(new[] { 5, 7, 8 }, classUnderTest);
+    }
+
+    [Test]
+    public void AddRange_NullInput_ThrowsArgumentNullException()
+    {
+        var classUnderTest = new ObservableCollectionWithAddRange<int>();
+
+        Assert.Throws<ArgumentNullException>(() => classUnderTest.AddRange(null!));
+    }
+
+    [Test]
+    public void ClearAndAddRange_NullInput_ThrowsArgumentNullException()
+    {
+        var classUnderTest = new ObservableCollectionWithAddRange<int>();
+
+        Assert.Throws<ArgumentNullException>(() => classUnderTest.ClearAndAddRange(null!));
+    }
+
+    [Test]
+    public void AddRange_EnumerableThrows_LeavesCollectionUnchanged()
+    {
+        var classUnderTest = new ObservableCollectionWithAddRange<int> { 1 };
+
+        Assert.Throws<InvalidOperationException>(() => classUnderTest.AddRange(ThrowingRange()));
+        CollectionAssert.AreEqual(new[] { 1 }, classUnderTest);
+
+        static IEnumerable<int> ThrowingRange()
+        {
+            yield return 2;
+            throw new InvalidOperationException("Enumeration failed");
+        }
+    }
+
+    [Test]
+    public void ClearAndAddRange_EnumerableThrows_LeavesCollectionUnchanged()
+    {
+        var classUnderTest = new ObservableCollectionWithAddRange<int> { 1 };
+
+        Assert.Throws<InvalidOperationException>(() => classUnderTest.ClearAndAddRange(ThrowingRange()));
+        CollectionAssert.AreEqual(new[] { 1 }, classUnderTest);
+
+        static IEnumerable<int> ThrowingRange()
+        {
+            yield return 2;
+            throw new InvalidOperationException("Enumeration failed");
+        }
+    }
+
+    [Test]
+    public void AddRange_InputIsTheCollection_AddsSnapshot()
+    {
+        var classUnderTest = new ObservableCollectionWithAddRange<int> { 1, 2 };
+
+        classUnderTest.AddRange(classUnderTest);
+
+        CollectionAssert.AreEqual(new[] { 1, 2, 1, 2 }, classUnderTest);
+    }
+
+    [Test]
+    public void ClearAndAddRange_InputIsTheCollection_PreservesCurrentItems()
+    {
+        var classUnderTest = new ObservableCollectionWithAddRange<int> { 1, 2 };
+
+        classUnderTest.ClearAndAddRange(classUnderTest);
+
+        CollectionAssert.AreEqual(new[] { 1, 2 }, classUnderTest);
+    }
+
+    [Test]
+    public void AddRange_RangeAdded_RaisesCountAndIndexerPropertyChangedEvents()
+    {
+        var classUnderTest = new ObservableCollectionWithAddRange<int>();
+        var propertyNames = new List<string?>();
+        ((INotifyPropertyChanged)classUnderTest).PropertyChanged += (s, e) => propertyNames.Add(e.PropertyName);
+
+        classUnderTest.AddRange(new[] { 1, 2 });
+
+        CollectionAssert.AreEquivalent(new[] { nameof(classUnderTest.Count), "Item[]" }, propertyNames);
+    }
+
+    [Test]
+    public void AddRange_CollectionChangedHandlerAddsRange_ReentrantMutationIsRejected()
+    {
+        var classUnderTest = new ObservableCollectionWithAddRange<int>();
+        classUnderTest.CollectionChanged += (s, e) => classUnderTest.AddRange(new[] { 2 });
+
+        Assert.Throws<InvalidOperationException>(() => classUnderTest.AddRange(new[] { 1 }));
     }
 
     [Test]
